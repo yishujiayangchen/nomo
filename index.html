@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>NOMO · 记忆审查</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+</head>
+<body>
+
+  <div class="crt" aria-hidden="true">
+    <div class="beam"></div>
+  </div>
+
+  <!-- 标题画面 -->
+  <section id="screen-title" class="screen is-active">
+    <div class="title-wrap">
+      <div class="title-sys">MNE MOSYNE ARCHIVE · 2247</div>
+      <h1 class="title-main" data-text="NOMO">NOMO</h1>
+      <p class="title-sub">删除之后，你是谁？</p>
+      <div class="title-meta">
+        <span>审查官编号 K-13</span>
+        <span>权限 Ⅱ 级</span>
+        <span>时限 04:00:00</span>
+      </div>
+      <button id="btn-start" class="btn btn-primary">开始审查</button>
+      <p class="title-foot">全程约 20 分钟 · 内容涉及记忆篡改与身份认知</p>
+    </div>
+  </section>
+
+  <!-- 主流程画面 -->
+  <section id="screen-game" class="screen">
+    <header class="hud">
+      <div class="hud-left">
+        <span class="hud-dot"></span>
+        <span id="hud-location">—</span>
+      </div>
+      <div class="hud-right"><span id="hud-chapter">—</span></div>
+    </header>
+
+    <div class="game-body">
+      <main class="log-wrap" id="log-wrap">
+        <div class="log" id="log"></div>
+      </main>
+
+      <aside class="side">
+        <div class="side-tabs">
+          <button class="tab is-active" data-tab="objects">现场</button>
+          <button class="tab" data-tab="clues">线索 <span id="clue-count">0</span></button>
+        </div>
+
+        <div id="tab-objects" class="tab-panel is-active">
+          <div id="objects" class="objects"></div>
+        </div>
+
+        <div id="tab-clues" class="tab-panel">
+          <div id="clues" class="clues"></div>
+        </div>
+
+        <div class="side-foot">
+          <button id="btn-next" class="btn btn-primary btn-block" disabled>继续</button>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- 推理画面 -->
+  <section id="screen-deduction" class="screen">
+    <div class="ded-wrap">
+      <div class="ded-head">
+        <div class="ded-kicker">FINAL JUDGEMENT</div>
+        <h2 class="ded-title">最终判断</h2>
+        <p class="ded-sub">时限剩余 00:07:00 · 提交后不可更改</p>
+      </div>
+      <div id="ded-questions"></div>
+      <div class="ded-foot">
+        <button id="btn-submit" class="btn btn-primary btn-block" disabled>提交结论</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 结局画面 -->
+  <section id="screen-ending" class="screen">
+    <div class="ending-wrap">
+      <div id="ending-rank" class="ending-rank">A</div>
+      <h2 id="ending-title" class="ending-title"></h2>
+      <div id="ending-text" class="ending-text"></div>
+      <button id="btn-restart" class="btn">重新审查</button>
+    </div>
+  </section>
+
+  <script src="js/data.js"></script>
+  <script src="js/engine.js"></script>
+  <script src="js/deduction.js"></script>
+  <script src="js/endings.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
